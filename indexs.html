@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ в мире | Gigachat - первый ИИ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #00e0ff;
+            --secondary: #4facfe;
+            --accent: #ff2e63;
+            --dark: #0a0a0a;
+            --darker: #050a14;
+            --light: #f0f0f0;
+            --gray: #a0a0a0;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 100, 200, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 200, 150, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, var(--darker), var(--dark));
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            padding: 40px 0 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(79, 172, 254, 0.4);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background: rgba(30, 40, 60, 0.6);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 200, 255, 0.2);
+        }
+        
+        .tab.active {
+            background: rgba(79, 172, 254, 0.2);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+        }
+        
+        .tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 150, 255, 0.2);
+        }
+        
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            margin: 50px 0;
+            padding: 40px;
+            background: rgba(20, 30, 48, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 224, 255, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 100, 200, 0.4);
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+        
+        .hero-image:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .poem-container {
+            background: rgba(20, 30, 48, 0.6);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .poem-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(0, 224, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .poem {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0f7ff;
+            text-align: center;
+            white-space: pre-line;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .feature-card {
+            background: rgba(30, 40, 60, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 150, 255, 0.3);
+            border-color: rgba(100, 200, 255, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2);
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .feature-description {
+            color: #b0d0ff;
+            font-size: 1.05rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 60px 0;
+            padding: 40px;
+            background: rgba(20, 30, 48, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: rgba(20, 30, 48, 0.6);
+            border-radius: 20px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 224, 255, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 150, 255, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 150, 255, 0.6);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 1px solid rgba(100, 200, 255, 0.2);
+            color: var(--gray);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(30, 40, 60, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+            
+            .hero-image, .hero-content {
+                max-width: 100%;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+        
+        /* Анимации */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 224, 255, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 224, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 224, 255, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>Gigachat</span>
+            </div>
+            <h1>Искусственный интеллект в современном мире</h1>
+            <p class="subtitle">Gigachat - один из первых российских ИИ, открывающий новые горизонты возможностей и трансформирующий наше будущее</p>
+            
+            <div class="nav-tabs">
+                <div class="tab active">О проекте</div>
+                <div class="tab">Возможности</div>
+                <div class="tab">Технологии</div>
+                <div class="tab">Достижения</div>
+                <div class="tab">Контакты</div>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <div class="hero-image floating">
+                <img src="https://avatars.mds.yandex.net/i?id=14c04361b3064d6ca226a231f438c5a08c0f2592-4539108-images-thumbs&n=13" alt="Искусственный интеллект">
+            </div>
+            <div class="hero-content">
+                <h2 class="section-title">Вот что может создавать искусственный интеллект</h2>
+                <p>Современные системы искусственного интеллекта, такие как Gigachat, способны генерировать тексты, создавать изображения, решать сложные задачи и даже сочинять стихи, как показано ниже.</p>
+                <p>ИИ уже сегодня трансформирует различные отрасли - от медицины и образования до искусства и развлечений, открывая перед человечеством невероятные возможности.</p>
+            </div>
+        </section>
+        
+        <section class="poem-container">
+            <h2 class="section-title">Стихотворение, созданное искусственным интеллектом</h2>
+            <div class="poem">
+Над тихою речкою ветер шептался,
+Проходили часы незаметно легко.
+И закатом заря розово дышала —
+Долгожданный покой обещал человеку.
+
+Гармония звуков струилась свободно,
+Обнимал горизонт закат алый нежно.
+Вдохновенье рождалось среди тишины,
+Чувства чисты и ясны становились вдруг.
+
+Знаешь, счастье порой близко совсем нам:
+Стоит лишь глаза закрыть, душу раскрыть...
+Там, внутри нас — пространство волшебное,
+Где мечты исполняются тайно и вдруг.
+
+Пусть же сердце поймёт красоту бытия!
+Жизнь прекрасна — смотри глубже, почувствуй её...
+Мир вокруг открывает простор для мечтаний,
+Здесь каждый найдёт гармонию свою.
+            </div>
+        </section>
+        
+        <h2 class="section-title">Возможности современных ИИ-систем</h2>
+        <div class="ai-features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <h3 class="feature-title">Генерация текста</h3>
+                <p class="feature-description">Создание осмысленных текстов на любую тему, от технических документов до художественных произведений</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="feature-title">Решение задач</h3>
+                <p class="feature-description">Анализ данных, решение математических задач и помощь в принятии сложных решений</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="feature-title">Творчество</h3>
+                <p class="feature-description">Создание изображений, музыки, стихов и других форм искусства</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="feature-title">Анализ информации</h3>
+                <p class="feature-description">Быстрый поиск и анализ больших объемов информации с извлечением ключевых идей</p>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">15М+</div>
+                <div class="stat-label">Пользователей</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Точность ответов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Языков</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Доступность</div>
+            </div>
+        </div>
+        
+        <section class="cta-section">
+            <h2 class="cta-title">Готовы исследовать возможности ИИ?</h2>
+            <p>Присоединяйтесь к миллионам пользователей, которые уже используют Gigachat для работы, творчества и обучения</p>
+            <button class="cta-button pulse">Начать бесплатно</button>
+        </section>
+        
+        <footer>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+            </div>
+            <p>© 2023 Искусственный интеллект в современном мире. Все права защищены.</p>
+            <p>Gigachat - первый российский ИИ, открывающий новые горизонты</p>
+        </footer>
+    </div>
+
+    <script>
+        // Простая интерактивность для вкладок
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Анимация появления элементов при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Применяем анимацию к элементам
+        document.querySelectorAll('.feature-card, .stat-item, .poem-container').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
